@@ -56,6 +56,23 @@ The dev-server also supports auto-reloading, and will rebuild your documentation
 whenever anything in the configuration file, documentation directory, or theme
 directory changes.
 
+## Troubleshooting the dev-server
+
+If `mkdocs serve` cannot start, check the path and address in the error message:
+
+- A `PermissionError` while serving a page can mean a file path in your
+  [`nav` configuration][nav] starts with `/`. Navigation paths are relative to
+  [`docs_dir`][docs_dir], so remove the leading slash.
+- An `IsADirectoryError` can mean a navigation entry intended to name a file
+  points to a directory instead. Include the Markdown filename, such as
+  `user-guide/installation.md`.
+- An `OSError` saying the address is already in use means another process is
+  listening on the configured development address. Choose another port, for
+  example: `mkdocs serve --dev-addr 127.0.0.1:8001`.
+
+[`nav` configuration]: user-guide/configuration.md#nav
+[`docs_dir`]: user-guide/configuration.md#docs_dir
+
 Open the `docs/index.md` document in your text editor of choice, change the
 initial heading to `MkLorum`, and save your changes. Your browser will
 auto-reload and you should see your updated documentation immediately.
